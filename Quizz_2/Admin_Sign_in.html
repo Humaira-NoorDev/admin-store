@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BQ Store Admin - Login</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface-variant": "#44474e",
+                        "tertiary-fixed-dim": "#b6c4ff",
+                        "on-secondary-container": "#fefcff",
+                        "surface-variant": "#e1e3e4",
+                        "background": "#f8f9fa",
+                        "on-error": "#ffffff",
+                        "surface": "#f8f9fa",
+                        "primary-fixed": "#d5e3ff",
+                        "surface-tint": "#485f83",
+                        "tertiary": "#000211",
+                        "secondary": "#0054cd",
+                        "primary": "#000209",
+                        "tertiary-container": "#001752",
+                        "surface-container-low": "#f3f4f5",
+                        "error-container": "#ffdad6",
+                        "on-primary-container": "#6f86ab",
+                        "on-surface": "#191c1d",
+                        "on-secondary-fixed": "#001847",
+                        "on-background": "#191c1d",
+                        "inverse-primary": "#b0c8f0",
+                        "primary-fixed-dim": "#b0c8f0",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed": "#dce1ff",
+                        "secondary-fixed": "#dae2ff",
+                        "on-tertiary": "#ffffff",
+                        "secondary-container": "#316ee9",
+                        "on-tertiary-fixed": "#00164f",
+                        "inverse-surface": "#2e3132",
+                        "surface-bright": "#f8f9fa",
+                        "outline-variant": "#c4c6cf",
+                        "surface-container-high": "#e7e8e9",
+                        "surface-dim": "#d9dadb",
+                        "on-error-container": "#93000a",
+                        "on-secondary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed-variant": "#003bb0",
+                        "outline": "#74777f",
+                        "inverse-on-surface": "#f0f1f2",
+                        "on-tertiary-container": "#527cff",
+                        "on-primary-fixed": "#001c3b",
+                        "on-secondary-fixed-variant": "#0040a1",
+                        "primary-container": "#001d3d",
+                        "surface-container": "#edeeef",
+                        "secondary-fixed-dim": "#b2c5ff",
+                        "surface-container-highest": "#e1e3e4",
+                        "on-primary-fixed-variant": "#30486a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "stack-space": "0.75rem",
+                        "container-padding": "2rem",
+                        "grid-gutter": "1.5rem",
+                        "section-margin": "3rem",
+                        "element-gap": "1.5rem"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Inter"],
+                        "label-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-xl": ["Be Vietnam Pro"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Be Vietnam Pro"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Be Vietnam Pro"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+                        "label-sm": ["11px", { "lineHeight": "14px", "fontWeight": "500" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "headline-xl": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background min-h-screen flex items-center justify-center p-8 antialiased">
+<!-- Login Container -->
+<div class="w-full max-w-[420px] bg-surface-container-lowest rounded-full shadow-sm p-8 md:p-10 border border-outline-variant/30 flex flex-col gap-6">
+<!-- Header -->
+<div class="text-center flex flex-col items-center gap-2">
+<h1 class="font-headline-lg text-headline-lg text-primary">BQ Store Admin</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Sign in to manage your enterprise.</p>
+</div>
+<!-- Form -->
+<form action="#" class="flex flex-col gap-5 mt-4" method="POST">
+<!-- Email Field -->
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface" for="email">Email Address</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">
+                        mail
+                    </span>
+<input class="w-full pl-10 pr-4 py-3 rounded-full border border-outline-variant bg-surface-container-lowest font-body-md text-body-md text-on-surface placeholder:text-outline transition-colors focus:border-secondary focus:ring-1 focus:ring-secondary focus:outline-none" id="email" name="email" placeholder="admin@bqstore.com" required="" type="email"/>
+</div>
+</div>
+<!-- Password Field -->
+<div class="flex flex-col gap-2">
+<div class="flex justify-between items-center">
+<label class="font-label-md text-label-md text-on-surface" for="password">Password</label>
+<a class="font-label-md text-label-md text-secondary hover:text-secondary-container transition-colors" href="#">Forgot password?</a>
+</div>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">
+                        lock
+                    </span>
+<input class="w-full pl-10 pr-4 py-3 rounded-full border border-outline-variant bg-surface-container-lowest font-body-md text-body-md text-on-surface placeholder:text-outline transition-colors focus:border-secondary focus:ring-1 focus:ring-secondary focus:outline-none" id="password" name="password" placeholder="••••••••" required="" type="password"/>
+</div>
+</div>
+<!-- Submit Button -->
+<button class="w-full bg-secondary text-on-secondary font-label-lg text-label-lg py-3 px-6 rounded-full shadow-sm hover:shadow-md hover:-translate-y-[1px] transition-all duration-200 mt-2 flex items-center justify-center gap-2" type="submit">
+                Sign In
+                <span class="material-symbols-outlined text-[18px]">
+                    arrow_forward
+                </span>
+</button>
+</form>
+<!-- Footer -->
+<div class="text-center mt-2">
+<p class="font-label-sm text-label-sm text-outline">
+                Secure enterprise portal access only.
+            </p>
+</div>
+</div>
+</body>
+    <script type="module">
+        // Import the functions you need from the SDKs you need
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.12.1/firebase-app.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.12.1/firebase-analytics.js";
+        // TODO: Add SDKs for Firebase products that you want to use
+        // https://firebase.google.com/docs/web/setup#available-libraries
+        import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/12.12.1/firebase-auth.js";
+
+        // Your web app's Firebase configuration
+        // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+        const firebaseConfig = {
+            apiKey: "AIzaSyDXQbEWVZaJmSwoWW8uZsHxX2xwP6TxAiM",
+            authDomain: "bq-store-d76f6.firebaseapp.com",
+            projectId: "bq-store-d76f6",
+            storageBucket: "bq-store-d76f6.firebasestorage.app",
+            messagingSenderId: "604303563664",
+            appId: "1:604303563664:web:20804a5fd3eeb033f2b115",
+            measurementId: "G-V6V25T3LJ2"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const analytics = getAnalytics(app);
+        const auth = getAuth(app);
+
+        // Form aur Button ko pakarna
+        const loginForm = document.querySelector('form'); 
+
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault(); // Page ko refresh hone se rokna
+
+            // Inputs se data nikalna
+            const email = loginForm.querySelector('input[type="email"]').value;
+            const password = loginForm.querySelector('input[type="password"]').value;
+
+            // Firebase Login Function
+            signInWithEmailAndPassword(auth, email, password)
+                .then((userCredential) => {
+                    // Login kamyab!
+                    console.log("Welcome Admin:", userCredential.user);
+                    window.location.href = "Admin_Dashboard.html"; // Dashboard par bhejna
+                })
+                .catch((error) => {
+                    // Agar password ghalat ho ya user na milay
+                    alert("Login Failed: " + error.message);
+                });
+        });
+    </script>
+</html>

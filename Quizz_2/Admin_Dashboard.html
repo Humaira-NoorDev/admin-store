@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BQ Store Admin</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;700;900&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface-variant": "#44474e",
+                        "tertiary-fixed-dim": "#b6c4ff",
+                        "on-secondary-container": "#fefcff",
+                        "surface-variant": "#e1e3e4",
+                        "background": "#f8f9fa",
+                        "on-error": "#ffffff",
+                        "surface": "#f8f9fa",
+                        "primary-fixed": "#d5e3ff",
+                        "surface-tint": "#485f83",
+                        "tertiary": "#000211",
+                        "secondary": "#0054cd",
+                        "primary": "#000209",
+                        "tertiary-container": "#001752",
+                        "surface-container-low": "#f3f4f5",
+                        "error-container": "#ffdad6",
+                        "on-primary-container": "#6f86ab",
+                        "on-surface": "#191c1d",
+                        "on-secondary-fixed": "#001847",
+                        "on-background": "#191c1d",
+                        "inverse-primary": "#b0c8f0",
+                        "primary-fixed-dim": "#b0c8f0",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed": "#dce1ff",
+                        "secondary-fixed": "#dae2ff",
+                        "on-tertiary": "#ffffff",
+                        "secondary-container": "#316ee9",
+                        "on-tertiary-fixed": "#00164f",
+                        "inverse-surface": "#2e3132",
+                        "surface-bright": "#f8f9fa",
+                        "outline-variant": "#c4c6cf",
+                        "surface-container-high": "#e7e8e9",
+                        "surface-dim": "#d9dadb",
+                        "on-error-container": "#93000a",
+                        "on-secondary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed-variant": "#003bb0",
+                        "outline": "#74777f",
+                        "inverse-on-surface": "#f0f1f2",
+                        "on-tertiary-container": "#527cff",
+                        "on-primary-fixed": "#001c3b",
+                        "on-secondary-fixed-variant": "#0040a1",
+                        "primary-container": "#001d3d",
+                        "surface-container": "#edeeef",
+                        "secondary-fixed-dim": "#b2c5ff",
+                        "surface-container-highest": "#e1e3e4",
+                        "on-primary-fixed-variant": "#30486a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "stack-space": "0.75rem",
+                        "container-padding": "2rem",
+                        "grid-gutter": "1.5rem",
+                        "section-margin": "3rem",
+                        "element-gap": "1.5rem"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Inter"],
+                        "label-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-xl": ["Be Vietnam Pro"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Be Vietnam Pro"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Be Vietnam Pro"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+                        "label-sm": ["11px", { "lineHeight": "14px", "fontWeight": "500" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "headline-xl": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .table-shadow { box-shadow: 0 2px 4px rgba(0, 29, 61, 0.1); }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased min-h-screen flex">
+<!-- SideNavBar -->
+<nav class="w-[280px] h-full fixed left-0 top-0 bg-[#001D3D] flex flex-col border-r border-slate-800 shadow-sm z-50">
+<div class="p-6">
+<div class="text-xl font-bold text-white tracking-tight font-headline-md mb-8">BQ Store Admin</div>
+<div class="flex items-center gap-3 mb-8">
+<div class="w-10 h-10 rounded-full bg-surface-variant overflow-hidden">
+<img alt="Admin User" class="w-full h-full object-cover" data-alt="A professional headshot of a business executive in a modern office setting. Soft, natural lighting highlights the subject's features, conveying approachability and authority. The background is a blurred office environment, ensuring focus remains on the individual. The overall tone is corporate, clean, and modern." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0iqcQX0oeWDNPzQRgFMNrX36DWlPB8zQQs7glHGuDSRF5EJ1lRbSJlJ8NaGzqUOrUHryMiY-huvAS1pq0DMxz36rInIRISJROX1af60QIT-kkkzeFcXLukkUd3pKlnx9icTAXl6-JUJm3gGBfiAo6XuIcQh1jahkwY-gO1-gWNW7gA5Zbw9LYdaIMIB0OAfMsmC6xEgBWpLP3daqMYKMbpw_B68jGG4UTtQjsQM3PQH9zFAay_wo_jNNIDgfRj7rn2JN2EeWt38ZQ"/>
+</div>
+<div>
+<div class="font-label-lg text-white">Admin User</div>
+<div class="font-label-sm text-slate-400">Enterprise Manager</div>
+</div>
+</div>
+<button class="w-full bg-[#0056D2] text-white font-label-lg rounded-xl py-3 flex items-center justify-center gap-2 mb-8 hover:bg-[#0040a1] transition-colors shadow-sm duration-200 ease-in-out">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add</span>
+                New Entry
+            </button>
+<ul class="flex flex-col gap-2 font-label-lg">
+<li>
+<a class="bg-[#0056D2]/10 text-white border-l-4 border-[#0056D2] flex items-center px-6 py-3 transition-colors duration-200 ease-in-out font-be-vietnam-pro text-sm font-medium" href="#">
+<span class="material-symbols-outlined mr-3">inventory_2</span>
+                        Products
+                    </a>
+</li>
+<li>
+<a class="text-slate-400 flex items-center px-6 py-3 transition-colors duration-200 ease-in-out hover:bg-white/5 hover:text-white font-be-vietnam-pro text-sm font-medium" href="#">
+<span class="material-symbols-outlined mr-3">category</span>
+                        Categories
+                    </a>
+</li>
+</ul>
+</div>
+<div class="mt-auto p-6">
+<ul class="flex flex-col gap-2 font-label-lg">
+<li>
+<a class="text-slate-400 flex items-center px-6 py-3 transition-colors duration-200 ease-in-out hover:bg-white/5 hover:text-white font-be-vietnam-pro text-sm font-medium" href="#">
+<span class="material-symbols-outlined mr-3">settings</span>
+                        Settings
+                    </a>
+</li>
+<li>
+<a class="text-slate-400 flex items-center px-6 py-3 transition-colors duration-200 ease-in-out hover:bg-white/5 hover:text-white font-be-vietnam-pro text-sm font-medium" href="#">
+<span class="material-symbols-outlined mr-3">logout</span>
+                        Logout
+                    </a>
+</li>
+</ul>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="flex-1 ml-[280px] flex flex-col min-h-screen">
+<!-- TopAppBar -->
+<header class="fixed top-0 right-0 w-[calc(100%-280px)] h-16 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-100 dark:border-slate-800 shadow-sm flex items-center justify-between px-8 z-40">
+<div class="text-lg font-black text-[#001D3D] dark:text-white font-headline-md">BQ Store Admin</div>
+<div class="flex items-center gap-6">
+<div class="relative hidden md:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-xl focus:ring-2 focus:ring-[#0056D2] font-body-sm w-64 transition-shadow" placeholder="Search..." type="text"/>
+</div>
+<div class="flex items-center gap-4 text-[#0056D2]">
+<button class="hover:text-[#0056D2] transition-colors cursor-pointer active:opacity-70">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="hover:text-[#0056D2] transition-colors cursor-pointer active:opacity-70">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Canvas -->
+<main class="flex-1 p-8 mt-16 bg-background">
+<div class="flex justify-between items-end mb-8">
+<div>
+<h1 class="font-headline-lg text-primary mb-2">Products Management</h1>
+<p class="font-body-md text-on-surface-variant">View, edit, and manage your store's inventory.</p>
+</div>
+<button id="openModalBtn" class="bg-[#0056D2] hover:bg-[#0040a1] text-white font-label-lg px-6 py-2.5 rounded-xl transition-all shadow-sm hover:shadow-md flex items-center gap-2">
+<span class="material-symbols-outlined">add</span>
+                    Add Product
+                </button>
+</div>
+<!-- Dashboard Stats Bento -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+<div class="bg-surface p-6 rounded-xl table-shadow flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-[#0056D2]/10 flex items-center justify-center text-[#0056D2]">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+</div>
+<div>
+<div class="font-label-sm text-on-surface-variant uppercase tracking-wider mb-1">Total Products</div>
+<div id="totalProductsCount" class="font-headline-lg text-primary">1,248</div>
+</div>
+</div>
+<div class="bg-surface p-6 rounded-xl table-shadow flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-[#2ECC71]/10 flex items-center justify-center text-[#2ECC71]">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div>
+<div class="font-label-sm text-on-surface-variant uppercase tracking-wider mb-1">Active Listings</div>
+<div class="font-headline-lg text-primary">1,102</div>
+</div>
+</div>
+<div class="bg-surface p-6 rounded-xl table-shadow flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-error/10 flex items-center justify-center text-error">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+<div>
+<div class="font-label-sm text-on-surface-variant uppercase tracking-wider mb-1">Low Stock</div>
+<div class="font-headline-lg text-primary">45</div>
+</div>
+</div>
+</div>
+<!-- Products Table Card -->
+<div id="productsSection" class="bg-surface rounded-xl table-shadow overflow-hidden mb-12">
+<div class="px-6 py-4 border-b border-surface-variant flex justify-between items-center bg-surface-bright">
+<h2 class="font-headline-md text-primary">Recent Products</h2>
+<button class="text-secondary font-label-md hover:underline flex items-center gap-1">
+                        View All <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-[#F1F3F5] text-on-surface-variant font-label-md uppercase tracking-wider">
+<th class="p-4 font-semibold">Product</th>
+<th class="p-4 font-semibold">Category</th>
+<th class="p-4 font-semibold">Price</th>
+<th class="p-4 font-semibold">Status</th>
+<th class="p-4 font-semibold text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="font-body-sm text-on-surface">
+<tr class="border-b border-[#E9ECEF] hover:bg-surface-container-low transition-colors group">
+<td class="p-4">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-lg bg-surface-variant overflow-hidden flex-shrink-0">
+<img alt="Product Image" class="w-full h-full object-cover" data-alt="A sleek, modern smart watch displayed on a pristine white surface. Soft, diffused lighting emphasizes the metallic finish and minimalist design of the watch face. The background is minimal, creating a high-end product photography look. The color palette is neutral with subtle metallic reflections." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDs4lD29yn97NwGguXiJM8Jb8c0NICOshZM-hUDXDWg-Gb_IIUnW26EiCdL4vCFYIVbf5UHLYcf9Pvu_jdglnjv_DvIeYVul3GmrCLZlaTrla83KLaqrSA6CKjFbQfQ-dwPHwqZxLbK_uV2WOc1x0aO5j-7Qpc6NNnmraLoMxPGtkVl9G7pqjY6oS3LvTmM8ZmV9a4XVpOGtzTvywJdaLRUMmGThPh3Paqrzu7GIgpXKrFiXK0k7vFzRj0l0xH-q5EwTKJ-M2Grke_Z"/>
+</div>
+<div>
+<div class="font-label-lg text-primary mb-0.5 group-hover:text-secondary transition-colors cursor-pointer">Titanium Smart Watch</div>
+<div class="text-on-surface-variant text-xs">SKU: SW-2023-T1</div>
+</div>
+</div>
+</td>
+<td class="p-4">Electronics</td>
+<td class="p-4 font-label-lg">$299.00</td>
+<td class="p-4">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-[#2ECC71]/10 text-[#2ECC71]">
+                                        Active
+                                    </span>
+</td>
+<td class="p-4 text-right">
+<div class="flex items-center justify-end gap-2 text-outline">
+<button class="p-1 hover:text-secondary transition-colors rounded-full hover:bg-secondary/10"><span class="material-symbols-outlined text-[20px]">edit</span></button>
+<button class="p-1 hover:text-error transition-colors rounded-full hover:bg-error/10"><span class="material-symbols-outlined text-[20px]">delete</span></button>
+</div>
+</td>
+</tr>
+<tr class="border-b border-[#E9ECEF] hover:bg-surface-container-low transition-colors group">
+<td class="p-4">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-lg bg-surface-variant overflow-hidden flex-shrink-0">
+<img alt="Product Image" class="w-full h-full object-cover" data-alt="High-fidelity wireless over-ear headphones resting against a soft, dark gray background. The lighting is dramatic, highlighting the texture of the ear cups and the sleek metallic headband. The overall aesthetic is premium audio equipment photography, focusing on material details and modern design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGcbyAXxcdqYm36Msodh2imCj4adsDH1RSmtoYtZhSB31TmbPI-7vT3_pj9dyGqoEHzsQ853ZnO20o_Ne0Cn6N_K2TYcGT5xf-Qsc8oR-JS89lVQH27bZ9rC_kAjNOX3lhx1tIzKcSoXV0V0a-RY68N0SrZb3D5JITCHStiK16wDd1xnGLmFv4uxIfmOBOLeoTeNRF3XnKAQogZs4dWZuE52n1yOd6M4Wl41mszcb3rnXk0RV6owqPNhme6nZH0RDy8WePH5AZCXC4"/>
+</div>
+<div>
+<div class="font-label-lg text-primary mb-0.5 group-hover:text-secondary transition-colors cursor-pointer">Noise Cancelling Headphones</div>
+<div class="text-on-surface-variant text-xs">SKU: AU-NC-004</div>
+</div>
+</div>
+</td>
+<td class="p-4">Audio</td>
+<td class="p-4 font-label-lg">$149.50</td>
+<td class="p-4">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-[#2ECC71]/10 text-[#2ECC71]">
+                                        Active
+                                    </span>
+</td>
+<td class="p-4 text-right">
+<div class="flex items-center justify-end gap-2 text-outline">
+<button class="p-1 hover:text-secondary transition-colors rounded-full hover:bg-secondary/10"><span class="material-symbols-outlined text-[20px]">edit</span></button>
+<button class="p-1 hover:text-error transition-colors rounded-full hover:bg-error/10"><span class="material-symbols-outlined text-[20px]">delete</span></button>
+</div>
+</td>
+</tr>
+<tr class="border-b border-[#E9ECEF] hover:bg-surface-container-low transition-colors group">
+<td class="p-4">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-lg bg-surface-variant overflow-hidden flex-shrink-0 flex items-center justify-center bg-surface-container-high">
+<span class="material-symbols-outlined text-outline">image</span>
+</div>
+<div>
+<div class="font-label-lg text-primary mb-0.5 group-hover:text-secondary transition-colors cursor-pointer">Minimalist Desk Lamp</div>
+<div class="text-on-surface-variant text-xs">SKU: HM-DL-09</div>
+</div>
+</div>
+</td>
+<td class="p-4">Home Office</td>
+<td class="p-4 font-label-lg">$45.00</td>
+<td class="p-4">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-outline-variant/30 text-on-surface-variant">
+                                        Draft
+                                    </span>
+</td>
+<td class="p-4 text-right">
+<div class="flex items-center justify-end gap-2 text-outline">
+<button class="p-1 hover:text-secondary transition-colors rounded-full hover:bg-secondary/10"><span class="material-symbols-outlined text-[20px]">edit</span></button>
+<button class="p-1 hover:text-error transition-colors rounded-full hover:bg-error/10"><span class="material-symbols-outlined text-[20px]">delete</span></button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Categories Section (Main Container) -->
+<div id="categoriesSection" class="hidden">
+    <!-- Header Part -->
+    <div class="mb-8 flex justify-between items-end">
+        <h2 class="font-headline-md text-primary">Top Categories</h2>
+        <button class="text-secondary font-label-md hover:underline flex items-center gap-1">
+            Manage All <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+        </button>
+    </div>
+
+    <!-- Grid Part -->
+    <div id="categoryGrid" class="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <!-- Purane static cards yahan se hata dein kyunke ye Firebase se ayenge -->
+        
+        <!-- Add Category Card (Ye hamesha rahay ga) -->
+        <div id="addCategoryBtn" class="bg-transparent border-2 border-dashed border-outline-variant rounded-xl p-6 flex flex-col items-center justify-center text-outline hover:text-secondary hover:border-secondary transition-colors cursor-pointer min-h-[140px]">
+            <span class="material-symbols-outlined text-[32px] mb-2">add_circle</span>
+            <span class="font-label-lg">New Category</span>
+        </div>
+    </div>
+</div>
+</div>
+</main>
+</div>
+<!-- Add Product Modal -->
+<div id="productModal" class="hidden fixed inset-0 bg-black/50 z-[60] flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl w-full max-w-md p-6 shadow-xl">
+        <div class="flex justify-between items-center mb-6">
+            <h3 class="text-xl font-bold text-[#001D3D]" id="modalTitle">Add New Product</h3>
+            <button onclick="toggleModal()" class="text-slate-400 hover:text-slate-600">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+        </div>
+        
+        <form id="productForm" class="space-y-4">
+            <div>
+                <label class="block text-sm font-semibold mb-1">Product Name</label>
+                <input type="text" id="pName" class="w-full border-slate-200 rounded-xl focus:ring-[#0056D2]" required>
+            </div>
+            <div>
+                <label class="block text-sm font-semibold mb-1">Category</label>
+                <select id="pCategory" class="w-full border-slate-200 rounded-xl focus:ring-[#0056D2]">
+                    <option value="Electronics">Electronics</option>
+                    <option value="Audio">Audio</option>
+                    <option value="Home Office">Home Office</option>
+                </select>
+            </div>
+            <div>
+                <label class="block text-sm font-semibold mb-1">Price ($)</label>
+                <input type="number" id="pPrice" class="w-full border-slate-200 rounded-xl focus:ring-[#0056D2]" required>
+            </div>
+            <button type="submit" class="w-full bg-[#0056D2] text-white py-3 rounded-xl font-bold hover:bg-[#0040a1] transition-all">
+                Save Product
+            </button>
+        </form>
+    </div>
+</div>
+    <script type="module">
+    // 1. SDKs Import karain (Version 10.x.x ko sahi tareeqay se likha hai)
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.12.1/firebase-app.js";
+    import { getAuth } from "https://www.gstatic.com/firebasejs/12.12.1/firebase-auth.js";
+    import { getFirestore, collection, addDoc, onSnapshot, doc, getDoc, deleteDoc, updateDoc  } from "https://www.gstatic.com/firebasejs/12.12.1/firebase-firestore.js";
+
+    // 2. Aapki exact Firebase configuration
+    const firebaseConfig = {
+        apiKey: "AIzaSyDXQbEWVZaJmSwoWW8uZsHxX2xwP6TxAiM",
+        authDomain: "bq-store-d76f6.firebaseapp.com",
+        projectId: "bq-store-d76f6",
+        storageBucket: "bq-store-d76f6.firebasestorage.app",
+        messagingSenderId: "604303563664",
+        appId: "1:604303563664:web:20804a5fd3eeb033f2b115",
+        measurementId: "G-V6V25T3LJ2"
+    };
+
+    // 3. Initialize Firebase & Firestore (Pehle ye hona chahiye)
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const productsCol = collection(db, 'products');
+
+    // --- DASHBOARD LOGIC ---
+
+    // Modal kholne aur band karne ka function
+    window.toggleModal = () => {
+        const modal = document.getElementById('productModal');
+        if (modal) {
+            modal.classList.toggle('hidden');
+        }
+    };
+
+    // "Add Product" button ko connect karna
+    // Note: Agar aapne button ko id="openModalBtn" di hai, toh ye line use karain:
+    const addBtn = document.getElementById('openModalBtn') || document.querySelector('button.bg-\\[\\#0056D2\\]');
+    
+    if (addBtn) {
+        addBtn.onclick = toggleModal;
+    }
+
+    // Form submit karke Firebase mein data save karna
+    
+    productForm.onsubmit = async (e) => {
+    e.preventDefault();
+
+    const editId = productForm.dataset.editId; // Check karain kya hum edit kar rahe hain
+    const productData = {
+        name: document.getElementById('pName').value,
+        category: document.getElementById('pCategory').value,
+        price: document.getElementById('pPrice').value,
+        status: "Active",
+        updatedAt: new Date()
+    };
+
+    try {
+        if (editId) {
+            // Agar editId hai toh UPDATE karain
+            const docRef = doc(db, 'products', editId);
+            await updateDoc(docRef, productData);
+            // Purana: alert("Product Added!");
+            //Swal.fire('Success!', 'Product has been added.', 'success');
+            // Alert ki jagah ye likhen
+                Swal.fire({
+                icon: 'success',
+                title: 'Success!',
+                text: 'Action completed successfully',
+                timer: 2000,
+                showConfirmButton: false
+                });
+            delete productForm.dataset.editId; // ID saaf kar dain
+        } else {
+            // Agar editId nahi hai toh NAYA ADD karain
+            await addDoc(productsCol, productData);
+            // Naya Product add hone par ye "Separate Window" dikhayen
+    Swal.fire({
+        icon: 'success',
+        title: 'Product Added!',
+        text: 'Your new product is now live in the inventory.',
+        timer: 2000,
+        showConfirmButton: false
+        });
+        }
+
+        productForm.reset();
+        document.getElementById('modalTitle').innerText = "Add New Product";
+        document.querySelector('#productForm button[type="submit"]').innerText = "Save Product";
+        toggleModal();
+    } catch (error) {
+        console.error("Operation failed:", error);
+    }
+};
+    // Table ki body ko select karain jahan data dikhana hai
+        const tbody = document.querySelector('tbody');
+
+        // Firebase se real-time data parhna
+        onSnapshot(productsCol, (snapshot) => {
+            document.getElementById('totalProductsCount').innerText = snapshot.size;
+
+            tbody.innerHTML = ''; // Pehle table khali karain
+            
+            snapshot.forEach((doc) => {
+                const p = doc.data();
+                const id = doc.id; // Har product ki apni unique ID
+
+                tbody.innerHTML += `
+                    <tr class="border-b border-slate-100">
+                        <td class="py-4 px-4 font-medium text-slate-900">${p.name}</td>
+                        <td class="py-4 px-4 text-slate-500">${p.category}</td>
+                        <td class="py-4 px-4 text-slate-900">$${p.price}</td>
+                        <td class="py-4 px-4">
+                            <span class="px-2 py-1 rounded-full text-xs bg-green-100 text-green-600">${p.status}</span>
+                        </td>
+                        <td class="py-4 px-4 text-right">
+                            <button onclick="deleteProduct('${id}')" class="text-red-500 hover:text-red-700 p-1">
+                                <span class="material-symbols-outlined text-sm">delete</span>
+                            </button>
+                            <button onclick="editProduct('${id}')" class="text-blue-500 hover:text-blue-700 p-1">
+                                <span class="material-symbols-outlined text-sm">edit</span>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            });
+        });
+        // Delete function ko globally available banayein
+        // window.deleteProduct = async (id) => {
+        //     // if(confirm("Kya aap waqai ye product delete karna chahti hain?")) {
+        //     //     try {
+        //     //         const docRef = doc(db, 'products', id);
+        //     //         await deleteDoc(docRef);
+        //     //         alert("Product deleted!");
+        //     //     } catch (error) {
+        //     //         console.error("Delete error:", error);
+        //     //     }
+        //     // }
+        //     // Pehle jo window.deleteProduct tha, usay delete kar ke ye likhen:
+            window.deleteProduct = async (id) => {
+                // Ye hai wo "Separate Window" jo sir mang rahe hain
+                Swal.fire({
+                    title: 'Are you sure?',
+                    text: "You won't be able to revert this!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#d33', // Delete button ka color red
+                    cancelButtonColor: '#3085d6', // Cancel button ka color blue
+                    confirmButtonText: 'Yes, delete it!'
+                }).then(async (result) => {
+                    // Agar user "Yes" par click karega:
+                    if (result.isConfirmed) {
+                        try {
+                            await deleteDoc(doc(db, 'products', id));
+                            
+                            // Foran success message dikhayen
+                            Swal.fire({
+                                icon: 'success',
+                                title: 'Deleted!',
+                                text: 'Product has been removed.',
+                                timer: 1500,
+                                showConfirmButton: false
+                            });
+                        } catch (error) {
+                            Swal.fire('Error!', 'Something went wrong.', 'error');
+                        }
+                    }
+                });
+            };
+        // --- PRODUCT EDIT LOGIC ---
+
+// 1. Purana data form mein load karna
+window.editProduct = async (id) => {
+    try {
+        const docRef = doc(db, 'products', id);
+        const docSnap = await getDoc(docRef); // getDoc ko imports mein add karain
+
+        if (docSnap.exists()) {
+            const p = docSnap.data();
+            
+            // Form ki fields mein purana data bharna
+            document.getElementById('pName').value = p.name;
+            document.getElementById('pCategory').value = p.category;
+            document.getElementById('pPrice').value = p.price;
+            
+            // Modal ka title aur button text badalna
+            document.getElementById('modalTitle').innerText = "Update Product";
+            const submitBtn = document.querySelector('#productForm button[type="submit"]');
+            submitBtn.innerText = "Update Product";
+            
+            // Aik temporary attribute set karain taake humein pata chale ke hum edit kar rahe hain
+            document.getElementById('productForm').dataset.editId = id;
+            
+            toggleModal(); // Form khol dain
+        }
+    } catch (error) {
+        console.error("Edit load error:", error);
+    }
+};
+        // ... (Purana Products wala code yahan khatam ho raha hai)
+
+// ==========================================
+// CATEGORIES SECTION LOGIC (Yahan se paste karein)
+// ==========================================
+
+const categoriesCol = collection(db, 'categories'); // Naya folder khud ban jayega
+
+// 1. Sidebar Toggle Logic (Products aur Categories ke darmiyan switch)
+const navLinks = document.querySelectorAll('nav a'); 
+const pSection = document.getElementById('productsSection');
+const cSection = document.getElementById('categoriesSection');
+
+navLinks.forEach(link => {
+    link.onclick = (e) => {
+        const text = link.innerText.toLowerCase();
+        if(text.includes('categories')) {
+            pSection.classList.add('hidden');
+            cSection.classList.remove('hidden');
+        } else if(text.includes('products') || text.includes('dashboard')) {
+            cSection.classList.add('hidden');
+            pSection.classList.remove('hidden');
+        }
+    };
+});
+
+// 2. Categories ko Read karna aur Grid mein dikhana
+const categoryGrid = document.getElementById('categoryGrid');
+
+onSnapshot(categoriesCol, (snapshot) => {
+    // Grid ko khali karna (Lekin Add button ka khayal rakhna)
+    categoryGrid.innerHTML = ''; 
+
+    snapshot.forEach((docSnap) => {
+        const cat = docSnap.data();
+        const id = docSnap.id;
+        
+        categoryGrid.innerHTML += `
+            <div class="bg-surface rounded-xl table-shadow p-6 hover:-translate-y-1 transition-all border border-transparent hover:border-secondary/20 relative group">
+                <button onclick="deleteCategory('${id}')" class="absolute top-2 right-2 hidden group-hover:block text-red-400 hover:text-red-600">
+                    <span class="material-symbols-outlined text-sm">delete</span>
+                </button>
+                <button onclick="editCategory('${id}', '${cat.name}')" class="absolute top-2 right-8 hidden group-hover:block text-blue-400 hover:text-blue-600">
+                    <span class="material-symbols-outlined text-sm">edit</span>
+                </button>
+                <div class="w-10 h-10 rounded-lg bg-secondary/10 text-secondary flex items-center justify-center mb-4">
+                    <span class="material-symbols-outlined">folder</span>
+                </div>
+                <h3 class="font-label-lg text-primary mb-1">${cat.name}</h3>
+                <p class="font-body-sm text-on-surface-variant">Active Category</p>
+            </div>
+        `;
+    });
+    
+    // Add Category wala button end mein dobara add karna
+    categoryGrid.innerHTML += `
+        <div id="addCategoryBtn" class="bg-transparent border-2 border-dashed border-outline-variant rounded-xl p-6 flex flex-col items-center justify-center text-outline hover:text-secondary hover:border-secondary transition-colors cursor-pointer min-h-[140px]">
+            <span class="material-symbols-outlined text-[32px] mb-2">add_circle</span>
+            <span class="font-label-lg">New Category</span>
+        </div>
+    `;
+// Click event attach karna
+document.getElementById('addCategoryBtn').onclick = async () => {
+    // Purana prompt hatakar ye modern Window (Swal) lagayen
+    const { value: name } = await Swal.fire({
+        title: 'Add New Category',
+        input: 'text',
+        inputPlaceholder: 'Enter category name...',
+        showCancelButton: true,
+        confirmButtonText: 'Save Category',
+        inputValidator: (value) => {
+            if (!value) {
+                return 'You need to write something!'
+            }
+        }
+    });
+
+    // Agar user ne naam likha aur "Save" dabaya
+    if (name) {
+        try {
+            await addDoc(categoriesCol, { 
+                name: name, 
+                createdAt: new Date() 
+            });
+
+            // Purana alert("Category Added!") hatakar ye lagayen
+            Swal.fire({
+                icon: 'success',
+                title: 'Added!',
+                text: 'Category has been created successfully.',
+                timer: 1500,
+                showConfirmButton: false
+            });
+        } catch (error) {
+            Swal.fire('Error!', 'Something went wrong.', 'error');
+        }
+    }
+    };
+});
+
+// 3. Delete Category Function
+window.deleteCategory = async (id) => {
+    Swal.fire({
+        title: 'Are you sure?',
+        text: "Deleting this category won't delete the products in it!",
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#d33',
+        cancelButtonColor: '#3085d6',
+        confirmButtonText: 'Yes, delete it!'
+    }).then(async (result) => {
+        if (result.isConfirmed) {
+            try {
+                await deleteDoc(doc(db, 'categories', id));
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Deleted!',
+                    text: 'Category has been removed.',
+                    timer: 1500,
+                    showConfirmButton: false
+                });
+            } catch (error) {
+                Swal.fire('Error!', 'Could not delete category.', 'error');
+            }
+        }
+    });
+};
+// window.deleteCategory = async (id) => {
+//     if(confirm("Delete this category?")) {
+//         await deleteDoc(doc(db, 'categories', id));
+//     }
+// };
+// --- UPDATE CATEGORY ---
+window.editCategory = async (id, oldName) => {
+    const { value: newName } = await Swal.fire({
+        title: 'Update Category',
+        input: 'text',
+        inputLabel: 'Category Name',
+        inputValue: oldName,
+        showCancelButton: true,
+        inputValidator: (value) => {
+            if (!value) {
+                return 'You need to write something!'
+            }
+        }
+    });
+
+    if (newName && newName !== oldName) {
+        try {
+            const docRef = doc(db, 'categories', id);
+            await updateDoc(docRef, {
+                name: newName,
+                slug: newName.toLowerCase().replace(/ /g, '-')
+            });
+            
+            Swal.fire({
+                icon: 'success',
+                title: 'Updated!',
+                text: 'Category name has been changed.',
+                timer: 1500,
+                showConfirmButton: false
+            });
+        } catch (error) {
+            console.error("Update Error:", error);
+        }
+    }
+};
+// window.editCategory = async (id, oldName) => {
+//     const newName = prompt("Enter new name for category:", oldName);
+    
+//     if (newName && newName !== oldName) {
+//         try {
+//             const docRef = doc(db, 'categories', id);
+//             await updateDoc(docRef, {
+//                 name: newName,
+//                 slug: newName.toLowerCase().replace(/ /g, '-')
+//             });
+//             alert("Category Updated!");
+//         } catch (error) {
+//             console.error("Update Error:", error);
+//         }
+//     }
+// };
+</script>
+</body></html>
